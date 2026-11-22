@@ -2,7 +2,7 @@ import type { FieldError, UseFormRegisterReturn } from "react-hook-form";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export function Field({ id, label, type = "text", reg, error, autoComplete }: { id: string; label: string; type?: string; reg: UseFormRegisterReturn; error?: FieldError; autoComplete?: string }) {
+export function Field({ id, label, type = "text", reg, error, autoComplete }: { id: string; label: string; type?: string; reg: UseFormRegisterReturn; error?: FieldError | undefined; autoComplete?: string }) {
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label}</Label>

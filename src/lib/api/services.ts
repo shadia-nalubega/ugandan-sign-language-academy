@@ -21,14 +21,14 @@ export const authApi = {
   async register(data: { first_name: string; last_name: string; email: string; password: string }): Promise<{ detail: string }> {
     if (!USE_MOCK) return api("/auth/register/", { method: "POST", body: JSON.stringify(data) });
     await delay();
-    localStorage.setItem(MOCK_USER, JSON.stringify({ ...m.demoUsers.learner!, id: 100, ...data, password: undefined, is_verified: false, onboarded: false }));
+    localStorage.setItem(MOCK_USER, JSON.stringify({ ...m.demoUsers["learner"]!, id: 100, ...data, password: undefined, is_verified: false, onboarded: false }));
     return { detail: "Verification email sent." };
   },
   async verifyEmail(email: string, code: string): Promise<AuthResponse> {
     if (!USE_MOCK) { const r = await api<AuthResponse>("/auth/verify-email/", { method: "POST", body: JSON.stringify({ email, code }) }); tokenStore.set(r.access, r.refresh); return r; }
     await delay();
     const stored = JSON.parse(localStorage.getItem(MOCK_USER) ?? "null") as User | null;
-    return mockSession({ ...(stored ?? m.demoUsers.learner!), email, is_verified: true, onboarded: false });
+    return mockSession({ ...(stored ?? m.demoUsers["learner"]!), email, is_verified: true, onboarded: false });
   },
   async forgotPassword(email: string): Promise<{ detail: string }> {
     if (!USE_MOCK) return api("/auth/password/reset/", { method: "POST", body: JSON.stringify({ email }) });

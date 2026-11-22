@@ -3,7 +3,7 @@
  * - Base URL from VITE_API_BASE_URL (e.g. https://api.ugsl.ug/api/v1). When unset, services use demo data.
  * - JWT (SimpleJWT) access token sent as Bearer; on 401 the refresh token is exchanged once.
  */
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, "");
+const BASE_URL = (import.meta.env["VITE_API_BASE_URL"] as string | undefined)?.replace(/\/$/, "");
 export const USE_MOCK = !BASE_URL;
 
 const ACCESS = "ugsl.access";

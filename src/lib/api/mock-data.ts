@@ -139,7 +139,7 @@ export const studentProgress: StudentProgress[] = [
 ];
 
 export const adminUsers: User[] = [
-  demoUsers.learner!, demoUsers.instructor!, demoUsers.admin!,
+  demoUsers["learner"]!, demoUsers["instructor"]!, demoUsers["admin"]!,
   { id: 3, email: "s.okello@ugsl.ug", first_name: "Samuel", last_name: "Okello", role: "instructor", is_verified: true, onboarded: true, date_joined: "2025-12-01" },
   { id: 4, email: "r.namutebi@ugsl.ug", first_name: "Ruth", last_name: "Namutebi", role: "instructor", is_verified: true, onboarded: true, date_joined: "2026-01-14" },
   { id: 5, email: "brian@example.ug", first_name: "Brian", last_name: "Mugisha", role: "learner", is_verified: false, onboarded: false, date_joined: "2026-11-15" },

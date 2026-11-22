@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { coursesApi, progressApi } from "@/lib/api/services";
+import { courseImage } from "@/lib/course-images";
 
 export const Route = createFileRoute("/courses/$slug")({
   head: () => ({ meta: [{ title: "Course details — UGSL" }, { name: "description", content: "Course syllabus, lessons and instructor for this Ugandan Sign Language course." }, { property: "og:title", content: "Course details — UGSL" }, { property: "og:description", content: "Course syllabus, lessons and instructor for this Ugandan Sign Language course." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -44,7 +45,7 @@ function CourseDetail() {
                 </div>
               </div>
               <div className="rounded-3xl border border-border bg-card p-6 shadow-elevated">
-                <div className="grid aspect-video place-items-center rounded-2xl bg-brand-gradient text-primary-foreground"><PlayCircle className="h-14 w-14" /></div>
+                <div className="relative grid aspect-video place-items-center overflow-hidden rounded-2xl text-primary-foreground"><img src={courseImage(course.slug)} alt="" className="absolute inset-0 h-full w-full object-cover" /><span className="absolute inset-0 bg-foreground/25" aria-hidden /><PlayCircle className="relative h-14 w-14 drop-shadow" /></div>
                 <p className="mt-5 text-sm text-muted-foreground">Included: captions, transcripts, slow-motion replay, practice quizzes and certificate.</p>
                 {first && <Button asChild className="mt-5 h-11 w-full"><Link to="/lessons/$lessonId" params={{ lessonId: String(first.id) }}>{done.size ? "Continue course" : "Start course"}</Link></Button>}
               </div>
@@ -52,7 +53,7 @@ function CourseDetail() {
           </section>
           <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
             <h2 className="text-2xl font-extrabold">Curriculum</h2>
-            <Accordion type="multiple" defaultValue={course.modules?.map((m) => String(m.id))} className="mt-6 rounded-2xl border border-border bg-card px-5">
+            <Accordion type="multiple" defaultValue={course.modules?.map((m) => String(m.id)) ?? []} className="mt-6 rounded-2xl border border-border bg-card px-5">
               {course.modules?.map((m, i) => (
                 <AccordionItem key={m.id} value={String(m.id)}>
                   <AccordionTrigger className="font-bold">Module {i + 1}: {m.title}</AccordionTrigger>

@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { learningPaths } from "@/lib/api/mock-data";
 import hero from "@/assets/hero-signing.jpg";
+import { audienceImages } from "@/lib/course-images";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -110,16 +111,23 @@ function Landing() {
           </div>
         </Section>
 
-        <Section eyebrow="Who it's for" title="Built for every part of Ugandan life">
-          <div className="grid gap-6 md:grid-cols-2">
-            {[["Families", "Talk, play and share feelings with your Deaf child every day."], ["Healthcare", "Take histories, explain treatment and comfort patients."], ["Educators", "Run inclusive lessons and support Deaf learners."], ["Businesses", "Serve Deaf customers at banks, shops, hotels and kiosks."]].map(([t, d]) => (
-              <div key={t} className="flex items-start gap-4 rounded-2xl border border-border p-6"><CheckCircle2 className="mt-1 h-5 w-5 text-success" /><div><h3 className="text-lg font-bold">{t}</h3><p className="text-muted-foreground">{d}</p></div></div>))}
+        <Section eyebrow="Who it's for" title="Built for every part of Ugandan life" sub="Wherever you meet Deaf people — at home, at the clinic, in class or at the counter — UGSL prepares you to connect.">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {([["family", "Families", "Talk, play and share feelings with your Deaf child.", "rounded-3xl"], ["healthcare", "Healthcare", "Take histories, explain treatment and comfort patients.", "rounded-full"], ["education", "Educators", "Run inclusive lessons for Deaf learners.", "rounded-3xl"], ["business", "Businesses", "Serve Deaf customers at banks, shops and kiosks.", "rounded-full"]] as const).map(([k, t, d, shape]) => (
+              <Link key={k} to="/courses" className="group flex flex-col items-center text-center">
+                <div className={`relative aspect-square w-full overflow-hidden ${shape} shadow-elevated ring-4 ring-secondary`}>
+                  <img src={audienceImages[k]} alt={`${t} learning Ugandan Sign Language`} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                </div>
+                <span className="-mt-4 relative rounded-full bg-primary px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-primary-foreground shadow-soft">{t}</span>
+                <p className="mt-3 max-w-[16rem] text-sm text-muted-foreground">{d}</p>
+              </Link>
+            ))}
           </div>
         </Section>
 
         <Section eyebrow="Testimonials" title="Learners across Uganda" className="bg-card">
           <div className="grid gap-6 md:grid-cols-3">
-            {[["Esther A.", "Parent, Gulu", "My son finally tells me about his day. We sign at dinner now."], ["Dr. Moses K.", "Clinician, Mulago", "I can greet patients and ask about pain without waiting for an interpreter."], ["Ruth N.", "Teacher, Mbarara", "My Deaf pupils participate in every lesson. The classroom feels different."]].map(([n, r, q]) => (
+            {[["Esther A.", "Parent, Gulu", "My son finally tells me about his day. We sign at dinner now."], ["Dr. Moses K.", "Clinician, Mulago", "I can greet patients and ask about pain without waiting for an interpreter."], ["Ruth N.", "Teacher, Mbarara", "My Deaf pupils participate in every lesson. The classroom feels different."]].map(([n = "", r, q]) => (
               <figure key={n} className="rounded-2xl border border-border bg-background p-6">
                 <div className="flex gap-0.5 text-warm" aria-label="5 stars">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
                 <blockquote className="mt-4">“{q}”</blockquote>
@@ -141,7 +149,7 @@ function Landing() {
 
         <Section id="faq" eyebrow="FAQ" title="Questions, answered" className="bg-card">
           <Accordion type="single" collapsible className="mx-auto max-w-3xl">
-            {[["Is UGSL different from American or British Sign Language?", "Yes. Ugandan Sign Language is a distinct language, officially recognised in Uganda's Constitution, with its own vocabulary and grammar."], ["Do I need any experience?", "No. Foundations starts from zero and builds step by step."], ["Who creates the lessons?", "Deaf instructors and certified UGSL teachers create and review every lesson."], ["Can my organisation train a team?", "Yes. Institution plans include cohort management and progress reports."], ["Is it accessible?", "All lessons include captions, transcripts, keyboard navigation and high-contrast visuals."]].map(([q, a]) => (
+            {[["Is UGSL different from American or British Sign Language?", "Yes. Ugandan Sign Language is a distinct language, officially recognised in Uganda's Constitution, with its own vocabulary and grammar."], ["Do I need any experience?", "No. Foundations starts from zero and builds step by step."], ["Who creates the lessons?", "Deaf instructors and certified UGSL teachers create and review every lesson."], ["Can my organisation train a team?", "Yes. Institution plans include cohort management and progress reports."], ["Is it accessible?", "All lessons include captions, transcripts, keyboard navigation and high-contrast visuals."]].map(([q = "", a]) => (
               <AccordionItem key={q} value={q}><AccordionTrigger className="text-left text-base font-semibold">{q}</AccordionTrigger><AccordionContent className="text-muted-foreground">{a}</AccordionContent></AccordionItem>))}
           </Accordion>
         </Section>
