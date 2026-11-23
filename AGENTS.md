@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the external Django service contract and demo adapter as the data boundary; do not introduce a second backend for presentation changes.
+- Reuse StudyLayout for course overviews and lessons, and shared practice controls for lesson quizzes and the practice room, so progress and activities stay consistent.

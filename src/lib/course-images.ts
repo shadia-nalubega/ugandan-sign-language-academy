@@ -2,7 +2,7 @@ import family from "@/assets/audience-family.jpg";
 import healthcare from "@/assets/audience-healthcare.jpg";
 import education from "@/assets/audience-education.jpg";
 import business from "@/assets/audience-business.jpg";
-import foundations from "@/assets/course-foundations.jpg";
+import foundations from "@/assets/level-beginner.jpg";
 import conversation from "@/assets/course-conversation.jpg";
 
 export const audienceImages = { family, healthcare, education, business };

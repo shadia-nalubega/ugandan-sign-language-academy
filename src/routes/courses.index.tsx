@@ -8,20 +8,20 @@ import { CourseCard } from "@/components/app/course-card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { coursesApi } from "@/lib/api/services";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/courses/")({
-  head: () => ({ meta: [{ title: "Course catalogue — UGSL" }, { name: "description", content: "Browse Ugandan Sign Language courses for beginners, families, healthcare, educators and businesses." }, { property: "og:title", content: "Course catalogue — UGSL" }, { property: "og:description", content: "Browse Ugandan Sign Language courses for beginners, families, healthcare, educators and businesses." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [{ title: "Course catalogue — UGSL" }, { name: "description", content: "Browse Ugandan Sign Language courses for beginners, families, healthcare and businesses." }, { property: "og:title", content: "Course catalogue — UGSL" }, { property: "og:description", content: "Browse Ugandan Sign Language courses for beginners, families, healthcare and businesses." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: Catalogue,
 });
 
-const cats = ["all", "foundations", "family", "healthcare", "education", "business"];
+const cats = ["all", "foundations", "family", "healthcare", "business"];
 
 function Catalogue() {
   const { data, isLoading } = useQuery({ queryKey: ["courses"], queryFn: coursesApi.list });
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("all");
-  const list = (data ?? []).filter((c) => (cat === "all" || c.category === cat) && (c.title + c.subtitle).toLowerCase().includes(q.toLowerCase()));
+  const list = (data ?? []).filter((c) => (c.category !== "education") && (cat === "all" || c.category === cat) && (c.title + c.subtitle).toLowerCase().includes(q.toLowerCase()));
   return (
     <div className="min-h-screen">
       <SiteHeader />
@@ -30,7 +30,7 @@ function Catalogue() {
         <p className="mt-2 text-lg text-muted-foreground">Structured courses taught by Deaf instructors and certified UGSL teachers.</p>
         <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-            {cats.map((c) => <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={cn("rounded-full px-4 py-1.5 text-sm font-medium capitalize", cat === c ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-accent")}>{c}</button>)}
+            {cats.map((c) => <Button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} variant={cat === c ? "default" : "secondary"} className="capitalize">{c}</Button>)}
           </div>
           <div className="relative md:w-72"><Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><Input aria-label="Search courses" placeholder="Search courses" value={q} onChange={(e) => setQ(e.target.value)} className="h-11 pl-9" /></div>
         </div>

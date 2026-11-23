@@ -23,7 +23,7 @@ export function SiteHeader() {
           ) : (
             <>
               <Button asChild variant="ghost"><Link to="/login">Log in</Link></Button>
-              <Button asChild><Link to="/signup">Start free</Link></Button>
+              <Button asChild variant="emphasis"><Link to="/start">Start free</Link></Button>
             </>
           )}
         </div>

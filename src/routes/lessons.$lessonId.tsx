@@ -1,18 +1,20 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, ChevronLeft, ChevronRight, Eye, Hand } from "lucide-react";
+import { useState } from "react";
+import { CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
-import { AppShell } from "@/components/app/app-shell";
+import { StudyLayout } from "@/components/app/study-layout";
 import { SignPlayer } from "@/components/app/sign-player";
+import { ChoiceActivity } from "@/components/app/practice-activities";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { coursesApi, progressApi } from "@/lib/api/services";
+import { courseImage } from "@/lib/course-images";
 
 export const Route = createFileRoute("/lessons/$lessonId")({
-  head: () => ({ meta: [{ title: "Lesson — UGSL" }, { name: "description", content: "Watch the sign demonstration, follow captions and practise at your own pace." }, { property: "og:title", content: "Lesson — UGSL" }, { property: "og:description", content: "Watch the sign demonstration, follow captions and practise at your own pace." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
-  component: () => <AppShell><LessonPlayer /></AppShell>,
+  head: () => ({ meta: [{ title: "Study and practise — UGSL" }, { name: "description", content: "Watch a Ugandan Sign Language lesson and practise with quizzes, self assessment and real-world tryouts." }, { property: "og:title", content: "Study and practise — UGSL" }, { property: "og:description", content: "Learn signs and practise at your own pace." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  component: LessonPlayer,
 });
 
 function LessonPlayer() {
@@ -22,61 +24,29 @@ function LessonPlayer() {
   const navigate = useNavigate();
   const { data, isLoading } = useQuery({ queryKey: ["lesson", id], queryFn: () => coursesApi.lesson(id) });
   const { data: enrollments } = useQuery({ queryKey: ["enrollments"], queryFn: progressApi.enrollments });
-
   const all = data?.course.modules?.flatMap((m) => m.lessons) ?? [];
   const idx = all.findIndex((l) => l.id === id);
   const prev = all[idx - 1];
   const next = all[idx + 1];
   const done = new Set(enrollments?.find((e) => e.course.slug === data?.course.slug)?.completed_lesson_ids ?? []);
-
-  const complete = useMutation({
-    mutationFn: () => progressApi.completeLesson(data!.course.slug, id),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["enrollments"] });
-      toast.success("Lesson complete!");
-      if (next) navigate({ to: "/lessons/$lessonId", params: { lessonId: String(next.id) } });
-    },
-  });
-
-  if (isLoading) return <Skeleton className="aspect-video rounded-3xl" />;
-  if (!data) return <p>Lesson not found.</p>;
+  const complete = useMutation({ mutationFn: () => { if (!data) throw new Error("Lesson unavailable"); return progressApi.completeLesson(data.course.slug, id); }, onSuccess: () => { void qc.invalidateQueries({ queryKey: ["enrollments"] }); toast.success("Lesson complete!"); }, onError: () => toast.error("Progress could not be saved. Please try again.") });
+  if (isLoading) return <Skeleton className="m-8 aspect-video" />;
+  if (!data) return <p className="p-8">Lesson not found.</p>;
   const { lesson, course } = data;
-  const captions = lesson.transcript.split(/(?<=\.)\s+/);
+  return <StudyLayout course={course} completed={done} currentId={id}>
+    <Link to="/courses/$slug" params={{ slug: course.slug }} className="text-sm text-primary">← {course.title}</Link>
+    <header className="mb-6 mt-4 border-b border-border pb-5"><p className="text-xs font-semibold uppercase text-primary">{course.level} course · Lesson {idx + 1} of {all.length}</p><h1 className="mt-3 text-2xl font-bold sm:text-3xl">{lesson.title}</h1></header>
+    <SignPlayer key={lesson.id} videoUrl={lesson.video_url} poster={courseImage(course.slug)} captions={lesson.transcript.split(/(?<=\.)\s+/)} duration={lesson.duration_minutes * 5} />
+    <section className="mt-8"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-bold">Practice what you learned</h2><Button variant="outline" onClick={() => complete.mutate()} disabled={complete.isPending || done.has(id)}><CheckCircle2 />{done.has(id) ? "Completed" : "Mark complete"}</Button></div>
+      <Tabs key={id} defaultValue="lesson" className="mt-5"><TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-4"><TabsTrigger value="lesson">Lesson</TabsTrigger><TabsTrigger value="quiz">Quiz</TabsTrigger><TabsTrigger value="self">Self Assessment</TabsTrigger><TabsTrigger value="tryout">Tryout</TabsTrigger></TabsList>
+        <TabsContent value="lesson"><div className="py-5"><h3 className="font-bold">Signs in this lesson</h3><div className="mt-3 divide-y divide-border">{lesson.signs.map((s) => <div key={s.word} className="py-4"><p className="font-semibold">{s.word}</p><p className="mt-1 text-sm text-muted-foreground">{s.description}</p></div>)}</div><details className="mt-4"><summary className="cursor-pointer font-semibold text-primary">Transcript</summary><p className="mt-3 text-sm leading-relaxed">{lesson.transcript}</p></details></div></TabsContent>
+        <TabsContent value="quiz"><ChoiceActivity /></TabsContent><TabsContent value="self"><SelfAssessment key={id} cues={lesson.visual_cues} /></TabsContent><TabsContent value="tryout"><ChoiceActivity type="scenario" /></TabsContent>
+      </Tabs>
+    </section><div className="mt-8 flex justify-between gap-3 border-t border-border pt-5"><Button variant="outline" disabled={!prev} onClick={() => prev && navigate({ to: "/lessons/$lessonId", params: { lessonId: String(prev.id) } })}><ChevronLeft />Previous</Button><Button disabled={!next} onClick={() => next && navigate({ to: "/lessons/$lessonId", params: { lessonId: String(next.id) } })}>Next lesson<ChevronRight /></Button></div>
+  </StudyLayout>;
+}
 
-  return (
-    <div>
-      <Link to="/courses/$slug" params={{ slug: course.slug }} className="text-sm text-primary">← {course.title}</Link>
-      <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
-        <div><p className="text-sm text-muted-foreground">Lesson {idx + 1} of {all.length}</p><h1 className="text-2xl font-extrabold sm:text-3xl">{lesson.title}</h1></div>
-        <div className="flex w-48 items-center gap-2"><Progress value={(done.size / all.length) * 100} className="h-2" aria-label="Course progress" /><span className="text-xs font-semibold">{Math.round((done.size / all.length) * 100)}%</span></div>
-      </div>
-
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
-        <div>
-          <SignPlayer key={lesson.id} videoUrl={lesson.video_url} captions={captions} duration={lesson.duration_minutes * 5} />
-          <Tabs defaultValue="signs" className="mt-6">
-            <TabsList><TabsTrigger value="signs">Signs in this lesson</TabsTrigger><TabsTrigger value="transcript">Transcript</TabsTrigger></TabsList>
-            <TabsContent value="signs" className="grid gap-3 sm:grid-cols-3">
-              {lesson.signs.map((s) => <div key={s.word} className="rounded-2xl border border-border bg-card p-4"><Hand className="h-5 w-5 text-primary" /><p className="mt-2 font-bold">{s.word}</p><p className="text-sm text-muted-foreground">{s.description}</p></div>)}
-            </TabsContent>
-            <TabsContent value="transcript"><p className="rounded-2xl border border-border bg-card p-5 leading-relaxed">{lesson.transcript}</p></TabsContent>
-          </Tabs>
-        </div>
-        <aside className="space-y-4">
-          <div className="rounded-2xl border border-border bg-secondary/60 p-5">
-            <h2 className="flex items-center gap-2 font-bold"><Eye className="h-4 w-4 text-primary" />Visual cues</h2>
-            <ul className="mt-3 space-y-2 text-sm">{lesson.visual_cues.map((c) => <li key={c} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{c}</li>)}</ul>
-          </div>
-          <Button className="h-11 w-full" onClick={() => complete.mutate()} disabled={complete.isPending}>
-            {done.has(id) ? "Completed — next lesson" : "Mark complete & continue"}
-          </Button>
-          <div className="flex gap-2">
-            <Button variant="outline" className="flex-1" disabled={!prev} onClick={() => prev && navigate({ to: "/lessons/$lessonId", params: { lessonId: String(prev.id) } })}><ChevronLeft className="h-4 w-4" />Previous</Button>
-            <Button variant="outline" className="flex-1" disabled={!next} onClick={() => next && navigate({ to: "/lessons/$lessonId", params: { lessonId: String(next.id) } })}>Next<ChevronRight className="h-4 w-4" /></Button>
-          </div>
-          <Button asChild variant="secondary" className="w-full"><Link to="/practice">Practise these signs</Link></Button>
-        </aside>
-      </div>
-    </div>
-  );
+function SelfAssessment({ cues }: { cues: string[] }) {
+  const [checked, setChecked] = useState<Set<string>>(new Set());
+  return <div className="py-5"><h3 className="text-xl font-bold">How confident do you feel?</h3><div className="mt-5 space-y-4">{cues.map((cue) => <label key={cue} className="flex cursor-pointer items-start gap-3 text-sm"><input type="checkbox" checked={checked.has(cue)} onChange={(e) => { const next = new Set(checked); e.target.checked ? next.add(cue) : next.delete(cue); setChecked(next); }} className="mt-0.5 h-4 w-4 accent-primary" />{cue}</label>)}</div><p role="status" className="mt-5 text-sm text-primary">{checked.size === cues.length ? "Ready for your next lesson!" : `${checked.size} of ${cues.length} skills feel confident`}</p></div>;
 }
