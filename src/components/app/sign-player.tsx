@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Captions, Hand, Pause, Play, Repeat, RotateCcw } from "lucide-react";
+import { Captions, Pause, Play, Repeat, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  * Demonstration player. Uses a real <video> when the API supplies `video_url`;
  * otherwise renders a simulated timeline so captions/speed/loop controls are fully usable.
  */
-export function SignPlayer({ videoUrl, captions, duration = 30 }: { videoUrl: string | null; captions: string[]; duration?: number }) {
+export function SignPlayer({ videoUrl, poster, captions, duration = 30 }: { videoUrl: string | null; poster?: string; captions: string[]; duration?: number }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
@@ -37,13 +37,14 @@ export function SignPlayer({ videoUrl, captions, duration = 30 }: { videoUrl: st
   const caption = captions[Math.min(captions.length - 1, Math.floor((t / duration) * captions.length))];
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-border bg-foreground shadow-elevated">
+    <div className="overflow-hidden rounded-lg border border-border bg-card shadow-elevated">
       <div className="relative aspect-video">
         {videoUrl ? (
           <video ref={videoRef} src={videoUrl} loop={loop} className="h-full w-full object-cover" onTimeUpdate={(e) => setT(e.currentTarget.currentTime)} />
         ) : (
-          <div className="grid h-full place-items-center bg-brand-gradient">
-            <Hand className={cn("h-28 w-28 text-primary-foreground/90", playing && "animate-pulse")} style={{ transform: `rotate(${Math.sin(t * 2) * 18}deg)`, transition: "transform 0.1s linear" }} aria-hidden />
+          <div className="grid h-full place-items-center bg-secondary">
+            {poster && <img src={poster} alt="Lesson preview" className="absolute inset-0 h-full w-full object-cover object-top" />}
+            {!playing && <span className="relative grid h-16 w-16 place-items-center rounded-full bg-background/90 text-primary shadow-elevated"><Play className="h-7 w-7" /></span>}
             <span className="absolute right-4 top-4 rounded-full bg-background/90 px-3 py-1 text-xs font-semibold text-foreground">{speed}× speed</span>
           </div>
         )}
