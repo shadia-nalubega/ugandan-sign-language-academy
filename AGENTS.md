@@ -31,3 +31,4 @@ use the editor.
 
 - Keep the external Django service contract and demo adapter as the data boundary; do not introduce a second backend for presentation changes.
 - Reuse StudyLayout for course overviews and lessons, and shared practice controls for lesson quizzes and the practice room, so progress and activities stay consistent.
+- Sign-along camera feedback runs hand tracking in the browser (MediaPipe, dynamically imported) and scores via a pure function in src/lib/sign-feedback.ts; why: no video leaves the device and scoring stays testable.
