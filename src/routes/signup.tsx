@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { AuthCard } from "@/components/site/auth-card";
 import { Field } from "@/components/site/field";
 import { authApi } from "@/lib/api/services";
+import loginPhoto from "@/assets/login-photo.png";
 
 const schema = z.object({
   first_name: z.string().trim().min(1, "Required").max(60),
@@ -29,15 +30,15 @@ function Signup() {
     catch (e) { toast.error((e as Error).message); }
   });
   return (
-    <AuthCard title="Create your free account" subtitle="Your first lesson takes five minutes." footer={<>Already have an account? <Link to="/login" className="font-semibold text-primary">Log in</Link></>}>
+    <AuthCard leftImage={loginPhoto} title="Create your free account" subtitle="Your first lesson takes five minutes." footer={<>Already have an account? <Link to="/login" className="font-semibold text-primary">Log in</Link></>}>
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
         <div className="grid grid-cols-2 gap-3">
           <Field id="first_name" label="First name" autoComplete="given-name" reg={register("first_name")} error={errors.first_name} />
           <Field id="last_name" label="Last name" autoComplete="family-name" reg={register("last_name")} error={errors.last_name} />
         </div>
         <Field id="email" label="Email" type="email" autoComplete="email" reg={register("email")} error={errors.email} />
-        <Field id="password" label="Password" type="password" autoComplete="new-password" reg={register("password")} error={errors.password} />
-        <Field id="confirm" label="Confirm password" type="password" autoComplete="new-password" reg={register("confirm")} error={errors.confirm} />
+        <Field id="password" label="Password" type="password" autoComplete="new-password" reg={register("password")} error={errors.password} toggle />
+        <Field id="confirm" label="Confirm password" type="password" autoComplete="new-password" reg={register("confirm")} error={errors.confirm} toggle />
         <Button type="submit" className="h-11 w-full" disabled={isSubmitting}>{isSubmitting ? "Creating account…" : "Create account"}</Button>
       </form>
     </AuthCard>

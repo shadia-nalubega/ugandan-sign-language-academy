@@ -18,4 +18,4 @@ export function useAuth() {
   return c;
 }
 
-export const homeFor = (u: User) => (u.role === "admin" ? "/admin" : u.role === "instructor" ? "/instructor" : u.onboarded ? "/dashboard" : "/onboarding");
+export const homeFor = (u: User) => (u.role === "admin" ? "/admin" : u.role === "instructor" ? "/instructor" : u.onboarded ? "/courses" : "/onboarding");

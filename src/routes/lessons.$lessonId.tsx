@@ -1,9 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
-import { StudyLayout } from "@/components/app/study-layout";
+import { AppShell } from "@/components/app/app-shell";
 import { SignPlayer } from "@/components/app/sign-player";
 import { ChoiceActivity } from "@/components/app/practice-activities";
 import { Button } from "@/components/ui/button";
@@ -33,8 +33,8 @@ function LessonPlayer() {
   if (isLoading) return <Skeleton className="m-8 aspect-video" />;
   if (!data) return <p className="p-8">Lesson not found.</p>;
   const { lesson, course } = data;
-  return <StudyLayout course={course} completed={done} currentId={id}>
-    <Link to="/courses/$slug" params={{ slug: course.slug }} className="text-sm text-primary">← {course.title}</Link>
+  return <AppShell roles={["learner"]}>
+    <Link to="/courses/$slug" params={{ slug: course.slug }} className="text-sm font-semibold text-primary">Back to {course.title}</Link>
     <header className="mb-6 mt-4 border-b border-border pb-5"><p className="text-xs font-semibold uppercase text-primary">{course.level} course · Lesson {idx + 1} of {all.length}</p><h1 className="mt-3 text-2xl font-bold sm:text-3xl">{lesson.title}</h1></header>
     <SignPlayer key={lesson.id} videoUrl={lesson.video_url} poster={courseImage(course.slug)} captions={lesson.transcript.split(/(?<=\.)\s+/)} duration={lesson.duration_minutes * 5} />
     <section className="mt-8"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-bold">Practice what you learned</h2><Button variant="outline" onClick={() => complete.mutate()} disabled={complete.isPending || done.has(id)}><CheckCircle2 />{done.has(id) ? "Completed" : "Mark complete"}</Button></div>
@@ -42,8 +42,8 @@ function LessonPlayer() {
         <TabsContent value="lesson"><div className="py-5"><h3 className="font-bold">Signs in this lesson</h3><div className="mt-3 divide-y divide-border">{lesson.signs.map((s) => <div key={s.word} className="py-4"><p className="font-semibold">{s.word}</p><p className="mt-1 text-sm text-muted-foreground">{s.description}</p></div>)}</div><details className="mt-4"><summary className="cursor-pointer font-semibold text-primary">Transcript</summary><p className="mt-3 text-sm leading-relaxed">{lesson.transcript}</p></details></div></TabsContent>
         <TabsContent value="quiz"><ChoiceActivity /></TabsContent><TabsContent value="self"><SelfAssessment key={id} cues={lesson.visual_cues} /></TabsContent><TabsContent value="tryout"><ChoiceActivity type="scenario" /></TabsContent>
       </Tabs>
-    </section><div className="mt-8 flex justify-between gap-3 border-t border-border pt-5"><Button variant="outline" disabled={!prev} onClick={() => prev && navigate({ to: "/lessons/$lessonId", params: { lessonId: String(prev.id) } })}><ChevronLeft />Previous</Button><Button disabled={!next} onClick={() => next && navigate({ to: "/lessons/$lessonId", params: { lessonId: String(next.id) } })}>Next lesson<ChevronRight /></Button></div>
-  </StudyLayout>;
+    </section><div className="mt-8 flex justify-between gap-3 border-t border-border pt-5"><Button variant="outline" disabled={!prev} onClick={() => prev && navigate({ to: "/lessons/$lessonId", params: { lessonId: String(prev.id) } })}>Previous lesson</Button><Button disabled={!next} onClick={() => next && navigate({ to: "/lessons/$lessonId", params: { lessonId: String(next.id) } })}>Next lesson</Button></div>
+  </AppShell>;
 }
 
 function SelfAssessment({ cues }: { cues: string[] }) {

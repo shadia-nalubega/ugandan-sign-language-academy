@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Camera, CameraOff, CheckCircle2, Hand, RotateCcw } from "lucide-react";
+import { Camera, CameraOff, CheckCircle2, Hand, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { SignPlayer } from "@/components/app/sign-player";
@@ -85,7 +85,7 @@ export function SignAlong() {
     <div className="space-y-5">
       <div className="flex items-center justify-between gap-3">
         <div><p className="text-xs font-semibold text-primary">{word.category} · Sign {index + 1} of {words?.length}</p><h2 className="text-2xl font-extrabold">“{word.word}”</h2></div>
-        <div className="flex gap-2"><Button variant="outline" size="icon" aria-label="Previous sign" onClick={() => move(-1)}><ArrowLeft /></Button><Button variant="outline" size="icon" aria-label="Next sign" onClick={() => move(1)}><ArrowRight /></Button></div>
+        <div className="flex gap-2"><Button variant="outline" onClick={() => move(-1)}>Previous sign</Button><Button variant="outline" onClick={() => move(1)}>Next sign</Button></div>
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
         <section aria-label="Sign demonstration">
@@ -121,7 +121,7 @@ export function SignAlong() {
           <div><p className="text-sm text-muted-foreground">Both hands visible</p><Progress value={feedback.bothHands * 100} className="mt-1" /></div>
         </div>
         <ul className="mt-4 space-y-1 text-sm">{feedback.tips.map((t) => <li key={t}>• {t}</li>)}</ul>
-        <div className="mt-4 flex gap-2"><Button variant="outline" onClick={attempt}><RotateCcw />Try again</Button><Button onClick={() => move(1)}>Next sign<ArrowRight /></Button></div>
+        <div className="mt-4 flex gap-2"><Button variant="outline" onClick={attempt}><RotateCcw />Try again</Button><Button onClick={() => move(1)}>Next sign</Button></div>
         <p className="mt-3 text-xs text-muted-foreground">Feedback checks hand visibility and movement. It doesn't yet check exact handshapes.</p>
       </section>}
     </div>

@@ -2,13 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { SiteHeader } from "@/components/site/site-header";
-import { SiteFooter } from "@/components/site/site-footer";
 import { CourseCard } from "@/components/app/course-card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { coursesApi } from "@/lib/api/services";
 import { Button } from "@/components/ui/button";
+import { AppShell } from "@/components/app/app-shell";
 
 export const Route = createFileRoute("/courses/")({
   head: () => ({ meta: [{ title: "Course catalogue — UGSL" }, { name: "description", content: "Browse Ugandan Sign Language courses for beginners, families, healthcare and businesses." }, { property: "og:title", content: "Course catalogue — UGSL" }, { property: "og:description", content: "Browse Ugandan Sign Language courses for beginners, families, healthcare and businesses." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
@@ -23,8 +22,7 @@ function Catalogue() {
   const [cat, setCat] = useState("all");
   const list = (data ?? []).filter((c) => (c.category !== "education") && (cat === "all" || c.category === cat) && (c.title + c.subtitle).toLowerCase().includes(q.toLowerCase()));
   return (
-    <div className="min-h-screen">
-      <SiteHeader />
+    <AppShell roles={["learner"]}>
       <main id="main" className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <h1 className="text-4xl font-extrabold">Course catalogue</h1>
         <p className="mt-2 text-lg text-muted-foreground">Structured courses taught by Deaf instructors and certified UGSL teachers.</p>
@@ -39,7 +37,6 @@ function Catalogue() {
         </div>
         {!isLoading && list.length === 0 && <p className="mt-10 text-center text-muted-foreground">No courses match your search.</p>}
       </main>
-      <SiteFooter />
-    </div>
+    </AppShell>
   );
 }

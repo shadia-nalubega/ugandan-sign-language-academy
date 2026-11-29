@@ -70,7 +70,9 @@ export const coursesApi = {
 };
 
 const PROGRESS = "ugsl.progress";
-const readProgress = (): Record<string, number[]> => JSON.parse(localStorage.getItem(PROGRESS) ?? '{"ugsl-foundations":[1101,1102,1103,1104,1201,1202,1203,1204],"signing-with-family":[2101]}');
+const progressKey = () => { try { const u = JSON.parse(localStorage.getItem("ugsl.mockUser") ?? "null") as { id?: number } | null; return u?.id != null ? String(u.id) : "anon"; } catch { return "anon"; } };
+const readProgress = (): Record<string, number[]> => { try { const all = JSON.parse(localStorage.getItem(PROGRESS) ?? "{}") as Record<string, Record<string, number[]>>; return all[progressKey()] ?? {}; } catch { return {}; } };
+const writeProgress = (p: Record<string, number[]>) => { const all = (() => { try { return JSON.parse(localStorage.getItem(PROGRESS) ?? "{}") as Record<string, Record<string, number[]>>; } catch { return {}; } })(); all[progressKey()] = p; localStorage.setItem(PROGRESS, JSON.stringify(all)); };
 
 export const progressApi = {
   async stats(): Promise<LearnerStats> {
@@ -91,7 +93,8 @@ export const progressApi = {
   async completeLesson(courseSlug: string, lessonId: number): Promise<void> {
     if (!USE_MOCK) { await api(`/progress/lessons/${lessonId}/complete/`, { method: "POST" }); return; }
     const p = readProgress(); const set = new Set(p[courseSlug] ?? []); set.add(lessonId);
-    p[courseSlug] = [...set]; localStorage.setItem(PROGRESS, JSON.stringify(p));
+    p[courseSlug] = [...set];
+    writeProgress(p);
   },
 };
 

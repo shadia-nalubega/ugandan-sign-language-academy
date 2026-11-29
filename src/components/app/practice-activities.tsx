@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, CheckCircle2, RotateCcw } from "lucide-react";
+import { CheckCircle2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { practiceApi } from "@/lib/api/services";
@@ -35,7 +35,7 @@ export function ChoiceActivity({ type = "multiple_choice" }: { type?: "multiple_
     <div className="mt-4 grid gap-3 sm:grid-cols-2">{question.options.map((option, i) => <Button key={option} variant={choice === i ? "secondary" : "outline"} aria-pressed={choice === i} disabled={checked || saving} onClick={() => setChoice(i)} className="h-auto min-h-14 justify-start whitespace-normal py-3 text-left">{option}</Button>)}</div>
     {checked && <p role="status" className={`mt-4 text-sm ${correct ? "text-success" : "text-destructive"}`}>{correct ? "Correct!" : `Not quite. The answer is: ${question.options[question.answer]}.`} {question.type === "scenario" ? question.feedback : ""}</p>}
     {error && <p role="alert" className="mt-3 text-destructive">{error}</p>}
-    <div className="mt-5">{checked ? <Button onClick={() => { if (index + 1 === questions.length) setFinished(true); else { setIndex(index + 1); setChoice(null); setChecked(false); } }}>{index + 1 === questions.length ? "See results" : "Next question"}<ArrowRight /></Button> : <Button onClick={() => void check()} disabled={choice === null || saving}>{saving ? "Saving…" : "Check answer"}</Button>}</div>
+    <div className="mt-5">{checked ? <Button onClick={() => { if (index + 1 === questions.length) setFinished(true); else { setIndex(index + 1); setChoice(null); setChecked(false); } }}>{index + 1 === questions.length ? "See results" : "Next question"}</Button> : <Button onClick={() => void check()} disabled={choice === null || saving}>{saving ? "Saving…" : "Check answer"}</Button>}</div>
   </div>;
 }
 
@@ -47,7 +47,7 @@ function Vocabulary() {
   const card = data?.[index];
   if (!card) return <p className="py-6">{isError ? "Vocabulary could not load." : "Loading vocabulary…"}</p>;
   const move = (delta: number) => { setIndex((index + delta + (data?.length ?? 1)) % (data?.length ?? 1)); setRevealed(false); };
-  return <div className="py-5"><div className="flex justify-between text-sm text-muted-foreground"><span>{index + 1} / {data?.length}</span><span>{known.size} reviewed</span></div><div className="mt-4 grid min-h-56 place-content-center rounded-lg border border-border bg-secondary p-6 text-center"><p className="text-xs text-primary">{card.category}</p><h3 className="mt-3 text-3xl font-bold">{card.word}</h3>{revealed && <p className="mx-auto mt-5 max-w-md text-sm">{card.description}</p>}<Button variant="outline" className="mx-auto mt-5" onClick={() => setRevealed(!revealed)}>{revealed ? "Hide cue" : "Reveal cue"}</Button></div><div className="mt-4 flex items-center justify-between gap-2"><Button variant="outline" size="icon" aria-label="Previous word" onClick={() => move(-1)}><ArrowLeft /></Button><Button variant="emphasis" onClick={() => { setKnown(new Set([...known, card.id])); move(1); }}>I remember this<CheckCircle2 /></Button><Button variant="outline" size="icon" aria-label="Next word" onClick={() => move(1)}><ArrowRight /></Button></div></div>;
+  return <div className="py-5"><div className="flex justify-between text-sm text-muted-foreground"><span>{index + 1} / {data?.length}</span><span>{known.size} reviewed</span></div><div className="mt-4 grid min-h-56 place-content-center rounded-lg border border-border bg-secondary p-6 text-center"><p className="text-xs text-primary">{card.category}</p><h3 className="mt-3 text-3xl font-bold">{card.word}</h3>{revealed && <p className="mx-auto mt-5 max-w-md text-sm">{card.description}</p>}<Button variant="outline" className="mx-auto mt-5" onClick={() => setRevealed(!revealed)}>{revealed ? "Hide cue" : "Reveal cue"}</Button></div><div className="mt-4 flex items-center justify-between gap-2"><Button variant="outline" onClick={() => move(-1)}>Previous</Button><Button variant="emphasis" onClick={() => { setKnown(new Set([...known, card.id])); move(1); }}>I remember this<CheckCircle2 /></Button><Button variant="outline" onClick={() => move(1)}>Next</Button></div></div>;
 }
 
 function Matching({ exercise }: { exercise: Extract<Exercise, { type: "matching" }> }) {

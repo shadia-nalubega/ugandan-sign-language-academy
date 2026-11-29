@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, PlayCircle, Sparkles } from "lucide-react";
+import { PlayCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site/site-header";
 import hero from "@/assets/hero-signing.jpg";
@@ -25,11 +25,11 @@ function Landing() {
       <main id="main" className="flex-1 bg-hero lg:min-h-0">
         <div className="mx-auto grid h-full max-w-7xl items-center gap-8 px-4 py-8 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:py-6">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-sm font-medium text-secondary-foreground"><Sparkles className="h-4 w-4" /> Built with Uganda's Deaf community</span>
+
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] sm:text-6xl">Learn to Sign.<br /><span className="text-primary">Connect Beyond Words.</span></h1>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">Go from zero to everyday conversations in Ugandan Sign Language with structured paths, clear video demonstrations, captions and real-life practice.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="h-12 px-6 text-base"><Link to="/start">Start learning free <ArrowRight className="ml-1 h-4 w-4" /></Link></Button>
+              <Button asChild size="lg" className="h-12 px-6 text-base"><Link to="/start"><PlayCircle className="mr-1 h-4 w-4" />Start learning free</Link></Button>
               <Button asChild size="lg" variant="outline" className="h-12 px-6 text-base"><Link to="/courses"><PlayCircle className="mr-1 h-4 w-4" /> Browse courses</Link></Button>
             </div>
             <dl className="mt-8 flex flex-wrap gap-8">
