@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Captions, Maximize2, Minimize2, Pause, Play, Repeat, RotateCcw } from "lucide-react";
+import { Maximize2, Minimize2, Pause, Play, Repeat, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
@@ -28,7 +28,6 @@ export function SignPlayer({
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [loop, setLoop] = useState(false);
-  const [cc, setCc] = useState(true);
   const [t, setT] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState("");
@@ -96,8 +95,6 @@ export function SignPlayer({
 
   const progress = duration > 0 ? t / duration : 0;
   const activeCaptionIndex = Math.min(captions.length - 1, Math.floor(progress * captions.length));
-  const caption = captions[activeCaptionIndex];
-
   return (
     <div
       ref={shellRef}
@@ -146,11 +143,6 @@ export function SignPlayer({
                 </span>
               </div>
             )}
-            {cc && caption && (
-              <p className="absolute inset-x-6 bottom-5 mx-auto w-fit max-w-[90%] rounded-lg bg-foreground/85 px-4 py-2 text-center text-sm font-medium text-background sm:text-base">
-                {caption}
-              </p>
-            )}
           </div>
           <div className="flex flex-wrap items-center gap-3 bg-card p-3">
             <Button size="icon" onClick={toggle} aria-label={playing ? "Pause" : "Play"}>
@@ -198,15 +190,6 @@ export function SignPlayer({
               aria-label="Loop"
             >
               <Repeat className="h-4 w-4" />
-            </Button>
-            <Button
-              size="icon"
-              variant={cc ? "secondary" : "ghost"}
-              aria-pressed={cc}
-              onClick={() => setCc(!cc)}
-              aria-label="Captions"
-            >
-              <Captions className="h-4 w-4" />
             </Button>
             {allowFullscreen && (
               <Button
