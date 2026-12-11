@@ -27,7 +27,7 @@ const NAV: Record<Role, { to: string; label: string; icon: typeof BookOpen }[]> 
 };
 
 /** Signed-in layout. `roles` restricts access; the Django API enforces the same permissions server-side. */
-export function AppShell({ children, roles, studyMode = false }: { children: ReactNode; roles?: Role[]; studyMode?: boolean }) {
+export function AppShell({ children, roles }: { children: ReactNode; roles?: Role[] }) {
   const { user, ready, logout } = useAuth();
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -75,10 +75,10 @@ export function AppShell({ children, roles, studyMode = false }: { children: Rea
 
   return (
     <div className="flex min-h-screen bg-background">
-      <aside className={`sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border p-5 md:flex ${studyMode ? "bg-card" : "bg-sidebar"}`}>
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border bg-sidebar p-5 md:flex">
         <Logo />
         {activeCourse && (
-          <div className={`mt-6 rounded-lg ${studyMode ? "border border-border bg-background p-3 shadow-sm" : "px-1 py-2"}`}>
+          <div className="mt-6 rounded-lg px-1 py-2">
             <div className="flex items-center gap-2 text-xs font-semibold"><BarChart2 className="h-4 w-4 text-primary" /><span>Course progress</span><span className="ml-auto">{progress}%</span></div>
             <Progress value={progress} className="my-2 h-2" />
             <p className="text-xs text-muted-foreground">{completed} of {total} lessons completed</p>
@@ -103,7 +103,7 @@ export function AppShell({ children, roles, studyMode = false }: { children: Rea
                     <Icon className="h-4 w-4" aria-hidden />{label}
                   </Link>
                 )}
-                {coursesItem && coursesExpanded && user.role === "learner" && !studyMode && (
+                {coursesItem && coursesExpanded && user.role === "learner" && (
                   <div className="mt-1 max-h-[calc(100vh-19rem)] space-y-3 overflow-y-auto border-l border-border pl-3 pr-1">
                     {activeCourse && (
                       <>
@@ -150,7 +150,7 @@ export function AppShell({ children, roles, studyMode = false }: { children: Rea
             <Button size="icon" variant="ghost" aria-label="Log out" onClick={() => { logout(); navigate({ to: "/login", replace: true }); }}><LogOut className="h-4 w-4" /></Button>
           </div>
         </header>
-        <main id="main" className={`mx-auto w-full flex-1 p-4 sm:p-8 ${studyMode ? "max-w-none" : "max-w-6xl"}`}>{children}</main>
+        <main id="main" className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-8">{children}</main>
       </div>
     </div>
   );
