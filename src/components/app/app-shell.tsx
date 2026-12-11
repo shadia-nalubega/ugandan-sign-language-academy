@@ -1,7 +1,7 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BarChart3, BarChart2, BookMarked, BookOpen, CheckCircle2, ChevronDown, ChevronUp, Circle, GraduationCap, LayoutDashboard, Library, Loader2, LogOut, SlidersHorizontal, Sparkles, Users } from "lucide-react";
+import { BarChart3, BarChart2, BookMarked, BookOpen, CheckCircle2, ChevronDown, ChevronUp, Circle, GraduationCap, LayoutDashboard, Library, Loader2, SlidersHorizontal, Sparkles, Users } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import type { Role } from "@/lib/api/types";
 import { Logo } from "@/components/site/logo";
@@ -135,18 +135,21 @@ export function AppShell({ children, roles }: { children: ReactNode; roles?: Rol
             </Link>
           )}
         </nav>
-        <div className="flex items-center gap-3 border-t border-border pt-4">
+        <Link to="/profile" aria-label="Open profile" className="flex items-center gap-3 rounded-lg border-t border-border pt-4 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <div className="grid h-9 w-9 place-items-center rounded-full bg-secondary text-sm font-bold text-secondary-foreground">{user.first_name[0]}{user.last_name[0]}</div>
           <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{user.first_name} {user.last_name}</p><p className="truncate text-xs capitalize text-muted-foreground">{user.role}</p></div>
-          <Button size="icon" variant="ghost" aria-label="Log out" onClick={() => { logout(); navigate({ to: "/login", replace: true }); }}><LogOut className="h-4 w-4" /></Button>
-        </div>
+        </Link>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between border-b border-border bg-sidebar px-4 py-3 md:hidden">
           <Logo />
           <div className="flex gap-1">
             {NAV[user.role].map(({ to, label, icon: Icon }) => <Button key={to} asChild size="icon" variant="ghost" aria-label={label}><Link to={to as "/"}><Icon className="h-4 w-4" /></Link></Button>)}
-            <Button size="icon" variant="ghost" aria-label="Log out" onClick={() => { logout(); navigate({ to: "/login", replace: true }); }}><LogOut className="h-4 w-4" /></Button>
+            <Button asChild size="icon" variant="ghost">
+              <Link to="/profile" aria-label="Open profile">
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-secondary text-xs font-bold text-secondary-foreground">{user.first_name[0]}{user.last_name[0]}</span>
+              </Link>
+            </Button>
           </div>
         </header>
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-8">{children}</main>

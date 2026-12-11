@@ -18,6 +18,7 @@ import { Route as InstructorRouteImport } from './routes/instructor'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PracticeRouteImport } from './routes/practice'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as StartRouteImport } from './routes/start'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
@@ -70,6 +71,11 @@ const PracticeRoute = PracticeRouteImport.update({
   path: '/practice',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -111,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
   '/practice': typeof PracticeRoute
+  '/profile': typeof ProfileRoute
   '/signup': typeof SignupRoute
   '/start': typeof StartRoute
   '/verify-email': typeof VerifyEmailRoute
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
   '/practice': typeof PracticeRoute
+  '/profile': typeof ProfileRoute
   '/signup': typeof SignupRoute
   '/start': typeof StartRoute
   '/verify-email': typeof VerifyEmailRoute
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
   '/practice': typeof PracticeRoute
+  '/profile': typeof ProfileRoute
   '/signup': typeof SignupRoute
   '/start': typeof StartRoute
   '/verify-email': typeof VerifyEmailRoute
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/onboarding'
     | '/practice'
+    | '/profile'
     | '/signup'
     | '/start'
     | '/verify-email'
@@ -182,6 +192,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/onboarding'
     | '/practice'
+    | '/profile'
     | '/signup'
     | '/start'
     | '/verify-email'
@@ -199,6 +210,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/onboarding'
     | '/practice'
+    | '/profile'
     | '/signup'
     | '/start'
     | '/verify-email'
@@ -217,6 +229,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   OnboardingRoute: typeof OnboardingRoute
   PracticeRoute: typeof PracticeRoute
+  ProfileRoute: typeof ProfileRoute
   SignupRoute: typeof SignupRoute
   StartRoute: typeof StartRoute
   VerifyEmailRoute: typeof VerifyEmailRoute
@@ -290,6 +303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PracticeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -345,6 +365,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   OnboardingRoute: OnboardingRoute,
   PracticeRoute: PracticeRoute,
+  ProfileRoute: ProfileRoute,
   SignupRoute: SignupRoute,
   StartRoute: StartRoute,
   VerifyEmailRoute: VerifyEmailRoute,
