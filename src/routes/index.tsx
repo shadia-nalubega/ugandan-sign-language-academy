@@ -29,7 +29,7 @@ function Landing() {
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] sm:text-6xl">Learn to Sign.<br /><span className="text-primary">Connect Beyond Words.</span></h1>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">Go from zero to everyday conversations in Ugandan Sign Language with structured paths, clear video demonstrations, captions and real-life practice.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="h-12 px-6 text-base"><Link to="/start"><PlayCircle className="mr-1 h-4 w-4" />Start learning free</Link></Button>
+              <Button asChild size="lg" className="h-12 px-6 text-base"><Link to="/join"><PlayCircle className="mr-1 h-4 w-4" />Start learning free</Link></Button>
               <Button asChild size="lg" variant="outline" className="h-12 px-6 text-base"><Link to="/courses"><PlayCircle className="mr-1 h-4 w-4" /> Browse courses</Link></Button>
             </div>
             <dl className="mt-8 flex flex-wrap gap-8">

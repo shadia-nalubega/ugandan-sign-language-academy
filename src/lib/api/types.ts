@@ -27,6 +27,7 @@ export interface Lesson {
   id: number;
   module_id: number;
   title: string;
+  description?: string;
   order: number;
   duration_minutes: number;
   video_url: string | null;

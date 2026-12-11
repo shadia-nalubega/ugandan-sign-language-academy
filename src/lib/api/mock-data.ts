@@ -5,6 +5,7 @@ const mkLessons = (moduleId: number, titles: string[]): Lesson[] =>
     id: moduleId * 100 + i + 1,
     module_id: moduleId,
     title,
+    description: `Explore ${title.toLowerCase()} signs, useful vocabulary and guided UGSL practice.`,
     order: i + 1,
     duration_minutes: 6 + ((i * 3) % 7),
     video_url: null,

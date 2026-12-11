@@ -22,4 +22,31 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/profile");
   });
+
+  it.each([
+    "/join",
+    "/courses",
+    "/instructor",
+    "/instructor/modules",
+    "/instructor/modules/new",
+    "/instructor/modules/greetings",
+    "/instructor/lessons",
+  ])("matches the %s journey route", (path) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes(path);
+
+    expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  });
+
+  it.each([
+    ["/instructor", "/instructor/"],
+    ["/instructor/modules", "/instructor/modules/"],
+  ])("matches the intended teacher page for %s", (path, routeId) => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes(path);
+
+    expect(matches.at(-1)?.routeId).toBe(routeId);
+  });
 });

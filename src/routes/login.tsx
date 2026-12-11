@@ -38,10 +38,15 @@ function Login() {
         <div className="mt-6 rounded-xl bg-purple-100 border-0 p-4 text-sm">
           <p className="font-semibold text-purple-900">Try a demo account</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {["learner", "instructor", "admin"].map((r) => (
-              <Button key={r} type="button" size="sm" variant="outline" className="capitalize rounded-full bg-white text-foreground hover:bg-purple-50" onClick={() => { setValue("email", `${r}@ugsl.ug`); setValue("password", "demo1234"); void onSubmit(); }}>{r}</Button>
+            {[
+              { role: "learner", label: "Learner" },
+              { role: "instructor", label: "Teacher" },
+              { role: "admin", label: "Admin" },
+            ].map(({ role, label }) => (
+              <Button key={role} type="button" size="sm" variant="outline" className="rounded-full bg-white text-foreground hover:bg-purple-50" onClick={() => { setValue("email", `${role}@ugsl.ug`); setValue("password", "demo1234"); void onSubmit(); }}>{label} demo</Button>
             ))}
           </div>
+          <p className="mt-2 text-xs text-purple-900">Teacher demo: instructor@ugsl.ug · demo1234</p>
         </div>
       )}
     </AuthCard>

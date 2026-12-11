@@ -15,6 +15,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DictionaryRouteImport } from './routes/dictionary'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as InstructorRouteImport } from './routes/instructor'
+import { Route as JoinRouteImport } from './routes/join'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as PracticeRouteImport } from './routes/practice'
@@ -24,7 +25,12 @@ import { Route as StartRouteImport } from './routes/start'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as CoursesIndexRouteImport } from './routes/courses.index'
 import { Route as CoursesSlugRouteImport } from './routes/courses.$slug'
+import { Route as InstructorIndexRouteImport } from './routes/instructor.index'
+import { Route as InstructorLessonsRouteImport } from './routes/instructor.lessons'
 import { Route as LessonsLessonIdRouteImport } from './routes/lessons.$lessonId'
+import { Route as InstructorModulesIndexRouteImport } from './routes/instructor.modules.index'
+import { Route as InstructorModulesModuleIdRouteImport } from './routes/instructor.modules.$moduleId'
+import { Route as InstructorModulesNewRouteImport } from './routes/instructor.modules.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -54,6 +60,11 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
 const InstructorRoute = InstructorRouteImport.update({
   id: '/instructor',
   path: '/instructor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JoinRoute = JoinRouteImport.update({
+  id: '/join',
+  path: '/join',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -101,10 +112,36 @@ const CoursesSlugRoute = CoursesSlugRouteImport.update({
   path: '/courses/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InstructorIndexRoute = InstructorIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => InstructorRoute,
+} as any)
+const InstructorLessonsRoute = InstructorLessonsRouteImport.update({
+  id: '/lessons',
+  path: '/lessons',
+  getParentRoute: () => InstructorRoute,
+} as any)
 const LessonsLessonIdRoute = LessonsLessonIdRouteImport.update({
   id: '/lessons/$lessonId',
   path: '/lessons/$lessonId',
   getParentRoute: () => rootRouteImport,
+} as any)
+const InstructorModulesIndexRoute = InstructorModulesIndexRouteImport.update({
+  id: '/modules/',
+  path: '/modules/',
+  getParentRoute: () => InstructorRoute,
+} as any)
+const InstructorModulesModuleIdRoute =
+  InstructorModulesModuleIdRouteImport.update({
+    id: '/modules/$moduleId',
+    path: '/modules/$moduleId',
+    getParentRoute: () => InstructorRoute,
+  } as any)
+const InstructorModulesNewRoute = InstructorModulesNewRouteImport.update({
+  id: '/modules/new',
+  path: '/modules/new',
+  getParentRoute: () => InstructorRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -113,7 +150,8 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/dictionary': typeof DictionaryRoute
   '/forgot-password': typeof ForgotPasswordRoute
-  '/instructor': typeof InstructorRoute
+  '/instructor': typeof InstructorRouteWithChildren
+  '/join': typeof JoinRoute
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
   '/practice': typeof PracticeRoute
@@ -122,8 +160,13 @@ export interface FileRoutesByFullPath {
   '/start': typeof StartRoute
   '/verify-email': typeof VerifyEmailRoute
   '/courses/$slug': typeof CoursesSlugRoute
+  '/instructor/lessons': typeof InstructorLessonsRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/courses/': typeof CoursesIndexRoute
+  '/instructor/': typeof InstructorIndexRoute
+  '/instructor/modules/$moduleId': typeof InstructorModulesModuleIdRoute
+  '/instructor/modules/new': typeof InstructorModulesNewRoute
+  '/instructor/modules/': typeof InstructorModulesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -131,7 +174,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/dictionary': typeof DictionaryRoute
   '/forgot-password': typeof ForgotPasswordRoute
-  '/instructor': typeof InstructorRoute
+  '/join': typeof JoinRoute
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
   '/practice': typeof PracticeRoute
@@ -140,8 +183,13 @@ export interface FileRoutesByTo {
   '/start': typeof StartRoute
   '/verify-email': typeof VerifyEmailRoute
   '/courses/$slug': typeof CoursesSlugRoute
+  '/instructor/lessons': typeof InstructorLessonsRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/courses': typeof CoursesIndexRoute
+  '/instructor': typeof InstructorIndexRoute
+  '/instructor/modules/$moduleId': typeof InstructorModulesModuleIdRoute
+  '/instructor/modules/new': typeof InstructorModulesNewRoute
+  '/instructor/modules': typeof InstructorModulesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -150,7 +198,8 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/dictionary': typeof DictionaryRoute
   '/forgot-password': typeof ForgotPasswordRoute
-  '/instructor': typeof InstructorRoute
+  '/instructor': typeof InstructorRouteWithChildren
+  '/join': typeof JoinRoute
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
   '/practice': typeof PracticeRoute
@@ -159,8 +208,13 @@ export interface FileRoutesById {
   '/start': typeof StartRoute
   '/verify-email': typeof VerifyEmailRoute
   '/courses/$slug': typeof CoursesSlugRoute
+  '/instructor/lessons': typeof InstructorLessonsRoute
   '/lessons/$lessonId': typeof LessonsLessonIdRoute
   '/courses/': typeof CoursesIndexRoute
+  '/instructor/': typeof InstructorIndexRoute
+  '/instructor/modules/$moduleId': typeof InstructorModulesModuleIdRoute
+  '/instructor/modules/new': typeof InstructorModulesNewRoute
+  '/instructor/modules/': typeof InstructorModulesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -171,6 +225,7 @@ export interface FileRouteTypes {
     | '/dictionary'
     | '/forgot-password'
     | '/instructor'
+    | '/join'
     | '/login'
     | '/onboarding'
     | '/practice'
@@ -179,8 +234,13 @@ export interface FileRouteTypes {
     | '/start'
     | '/verify-email'
     | '/courses/$slug'
+    | '/instructor/lessons'
     | '/lessons/$lessonId'
     | '/courses/'
+    | '/instructor/'
+    | '/instructor/modules/$moduleId'
+    | '/instructor/modules/new'
+    | '/instructor/modules/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -188,7 +248,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/dictionary'
     | '/forgot-password'
-    | '/instructor'
+    | '/join'
     | '/login'
     | '/onboarding'
     | '/practice'
@@ -197,8 +257,13 @@ export interface FileRouteTypes {
     | '/start'
     | '/verify-email'
     | '/courses/$slug'
+    | '/instructor/lessons'
     | '/lessons/$lessonId'
     | '/courses'
+    | '/instructor'
+    | '/instructor/modules/$moduleId'
+    | '/instructor/modules/new'
+    | '/instructor/modules'
   id:
     | '__root__'
     | '/'
@@ -207,6 +272,7 @@ export interface FileRouteTypes {
     | '/dictionary'
     | '/forgot-password'
     | '/instructor'
+    | '/join'
     | '/login'
     | '/onboarding'
     | '/practice'
@@ -215,8 +281,13 @@ export interface FileRouteTypes {
     | '/start'
     | '/verify-email'
     | '/courses/$slug'
+    | '/instructor/lessons'
     | '/lessons/$lessonId'
     | '/courses/'
+    | '/instructor/'
+    | '/instructor/modules/$moduleId'
+    | '/instructor/modules/new'
+    | '/instructor/modules/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -225,7 +296,8 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   DictionaryRoute: typeof DictionaryRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
-  InstructorRoute: typeof InstructorRoute
+  InstructorRoute: typeof InstructorRouteWithChildren
+  JoinRoute: typeof JoinRoute
   LoginRoute: typeof LoginRoute
   OnboardingRoute: typeof OnboardingRoute
   PracticeRoute: typeof PracticeRoute
@@ -280,6 +352,13 @@ declare module '@tanstack/react-router' {
       path: '/instructor'
       fullPath: '/instructor'
       preLoaderRoute: typeof InstructorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/join': {
+      id: '/join'
+      path: '/join'
+      fullPath: '/join'
+      preLoaderRoute: typeof JoinRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -345,6 +424,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CoursesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/instructor/': {
+      id: '/instructor/'
+      path: '/'
+      fullPath: '/instructor/'
+      preLoaderRoute: typeof InstructorIndexRouteImport
+      parentRoute: typeof InstructorRoute
+    }
+    '/instructor/lessons': {
+      id: '/instructor/lessons'
+      path: '/lessons'
+      fullPath: '/instructor/lessons'
+      preLoaderRoute: typeof InstructorLessonsRouteImport
+      parentRoute: typeof InstructorRoute
+    }
     '/lessons/$lessonId': {
       id: '/lessons/$lessonId'
       path: '/lessons/$lessonId'
@@ -352,8 +445,49 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LessonsLessonIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/instructor/modules/': {
+      id: '/instructor/modules/'
+      path: '/modules'
+      fullPath: '/instructor/modules/'
+      preLoaderRoute: typeof InstructorModulesIndexRouteImport
+      parentRoute: typeof InstructorRoute
+    }
+    '/instructor/modules/$moduleId': {
+      id: '/instructor/modules/$moduleId'
+      path: '/modules/$moduleId'
+      fullPath: '/instructor/modules/$moduleId'
+      preLoaderRoute: typeof InstructorModulesModuleIdRouteImport
+      parentRoute: typeof InstructorRoute
+    }
+    '/instructor/modules/new': {
+      id: '/instructor/modules/new'
+      path: '/modules/new'
+      fullPath: '/instructor/modules/new'
+      preLoaderRoute: typeof InstructorModulesNewRouteImport
+      parentRoute: typeof InstructorRoute
+    }
   }
 }
+
+interface InstructorRouteChildren {
+  InstructorLessonsRoute: typeof InstructorLessonsRoute
+  InstructorIndexRoute: typeof InstructorIndexRoute
+  InstructorModulesModuleIdRoute: typeof InstructorModulesModuleIdRoute
+  InstructorModulesNewRoute: typeof InstructorModulesNewRoute
+  InstructorModulesIndexRoute: typeof InstructorModulesIndexRoute
+}
+
+const InstructorRouteChildren: InstructorRouteChildren = {
+  InstructorLessonsRoute: InstructorLessonsRoute,
+  InstructorIndexRoute: InstructorIndexRoute,
+  InstructorModulesModuleIdRoute: InstructorModulesModuleIdRoute,
+  InstructorModulesNewRoute: InstructorModulesNewRoute,
+  InstructorModulesIndexRoute: InstructorModulesIndexRoute,
+}
+
+const InstructorRouteWithChildren = InstructorRoute._addFileChildren(
+  InstructorRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -361,7 +495,8 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   DictionaryRoute: DictionaryRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
-  InstructorRoute: InstructorRoute,
+  InstructorRoute: InstructorRouteWithChildren,
+  JoinRoute: JoinRoute,
   LoginRoute: LoginRoute,
   OnboardingRoute: OnboardingRoute,
   PracticeRoute: PracticeRoute,
