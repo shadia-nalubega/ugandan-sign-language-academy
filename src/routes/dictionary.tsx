@@ -5,7 +5,10 @@ export const Route = createFileRoute("/dictionary")({
   head: () => ({
     meta: [
       { title: "Dictionary — UGSL" },
-      { name: "description", content: "Search common Ugandan Sign Language signs and their descriptions." },
+      {
+        name: "description",
+        content: "Search common Ugandan Sign Language signs and their descriptions.",
+      },
     ],
   }),
   component: Dictionary,

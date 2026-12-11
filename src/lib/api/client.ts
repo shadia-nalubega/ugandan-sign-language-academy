@@ -10,15 +10,32 @@ const ACCESS = "ugsl.access";
 const REFRESH = "ugsl.refresh";
 
 export const tokenStore = {
-  get access() { return typeof window === "undefined" ? null : localStorage.getItem(ACCESS); },
-  get refresh() { return typeof window === "undefined" ? null : localStorage.getItem(REFRESH); },
-  set(access: string, refresh: string) { localStorage.setItem(ACCESS, access); localStorage.setItem(REFRESH, refresh); },
-  clear() { localStorage.removeItem(ACCESS); localStorage.removeItem(REFRESH); },
+  get access() {
+    return typeof window === "undefined" ? null : localStorage.getItem(ACCESS);
+  },
+  get refresh() {
+    return typeof window === "undefined" ? null : localStorage.getItem(REFRESH);
+  },
+  set(access: string, refresh: string) {
+    localStorage.setItem(ACCESS, access);
+    localStorage.setItem(REFRESH, refresh);
+  },
+  clear() {
+    localStorage.removeItem(ACCESS);
+    localStorage.removeItem(REFRESH);
+  },
 };
 
 export class ApiError extends Error {
-  constructor(public status: number, public data: unknown) {
-    super(typeof data === "object" && data && "detail" in data ? String((data as { detail: unknown }).detail) : `Request failed (${status})`);
+  constructor(
+    public status: number,
+    public data: unknown,
+  ) {
+    super(
+      typeof data === "object" && data && "detail" in data
+        ? String((data as { detail: unknown }).detail)
+        : `Request failed (${status})`,
+    );
   }
 }
 
@@ -26,9 +43,14 @@ async function refreshAccess(): Promise<boolean> {
   const refresh = tokenStore.refresh;
   if (!refresh) return false;
   const res = await fetch(`${BASE_URL}/auth/token/refresh/`, {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ refresh }),
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ refresh }),
   });
-  if (!res.ok) { tokenStore.clear(); return false; }
+  if (!res.ok) {
+    tokenStore.clear();
+    return false;
+  }
   const data = (await res.json()) as { access: string; refresh?: string };
   tokenStore.set(data.access, data.refresh ?? refresh);
   return true;
@@ -37,7 +59,8 @@ async function refreshAccess(): Promise<boolean> {
 export async function api<T>(path: string, init: RequestInit = {}, retry = true): Promise<T> {
   const headers = new Headers(init.headers);
   headers.set("Accept", "application/json");
-  if (init.body && !(init.body instanceof FormData)) headers.set("Content-Type", "application/json");
+  if (init.body && !(init.body instanceof FormData))
+    headers.set("Content-Type", "application/json");
   const token = tokenStore.access;
   if (token) headers.set("Authorization", `Bearer ${token}`);
   const res = await fetch(`${BASE_URL}${path}`, { ...init, headers });

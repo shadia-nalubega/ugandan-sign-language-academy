@@ -84,7 +84,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "UGSL — Learn Ugandan Sign Language" },
-      { name: "description", content: "Structured, interactive courses in Ugandan Sign Language for families, professionals and institutions." },
+      {
+        name: "description",
+        content:
+          "Structured, interactive courses in Ugandan Sign Language for families, professionals and institutions.",
+      },
       { name: "author", content: "UGSL" },
       { property: "og:title", content: "UGSL — Learn Ugandan Sign Language" },
       { property: "og:description", content: "Learn to sign. Connect beyond words." },
@@ -98,7 +102,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap",
+      },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
   }),

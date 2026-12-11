@@ -13,8 +13,13 @@ export interface User {
   date_joined: string;
 }
 
-export interface AuthTokens { access: string; refresh: string }
-export interface AuthResponse extends AuthTokens { user: User }
+export interface AuthTokens {
+  access: string;
+  refresh: string;
+}
+export interface AuthResponse extends AuthTokens {
+  user: User;
+}
 
 export interface OnboardingPayload {
   reason: "family" | "healthcare" | "education" | "customer_service" | "personal" | "government";
@@ -83,11 +88,31 @@ export interface LearnerStats {
 }
 
 export type Exercise =
-  | { id: number; type: "multiple_choice"; prompt: string; cue: string; options: string[]; answer: number }
+  | {
+      id: number;
+      type: "multiple_choice";
+      prompt: string;
+      cue: string;
+      options: string[];
+      answer: number;
+    }
   | { id: number; type: "matching"; prompt: string; pairs: { sign: string; meaning: string }[] }
-  | { id: number; type: "scenario"; prompt: string; context: string; options: string[]; answer: number; feedback: string };
+  | {
+      id: number;
+      type: "scenario";
+      prompt: string;
+      context: string;
+      options: string[];
+      answer: number;
+      feedback: string;
+    };
 
-export interface VocabCard { id: number; word: string; description: string; category: string }
+export interface VocabCard {
+  id: number;
+  word: string;
+  description: string;
+  category: string;
+}
 
 export interface StudentProgress {
   id: number;
@@ -108,4 +133,9 @@ export interface AdminOverview {
   category_split: { category: string; value: number }[];
 }
 
-export interface Paginated<T> { count: number; next: string | null; previous: string | null; results: T[] }
+export interface Paginated<T> {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: T[];
+}
