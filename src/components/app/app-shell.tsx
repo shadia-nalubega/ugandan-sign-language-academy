@@ -1,7 +1,7 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { BarChart3, BarChart2, BookMarked, BookOpen, CheckCircle2, ChevronDown, ChevronUp, Circle, GraduationCap, LayoutDashboard, Library, Layers, Loader2, LogOut, SlidersHorizontal, Sparkles, Users } from "lucide-react";
+import { BarChart3, BarChart2, BookMarked, BookOpen, CheckCircle2, ChevronDown, ChevronUp, Circle, GraduationCap, LayoutDashboard, Library, Loader2, LogOut, SlidersHorizontal, Sparkles, Users } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import type { Role } from "@/lib/api/types";
 import { Logo } from "@/components/site/logo";
@@ -107,8 +107,7 @@ export function AppShell({ children, roles }: { children: ReactNode; roles?: Rol
                   <div className="mt-1 max-h-[calc(100vh-19rem)] space-y-3 overflow-y-auto border-l border-border pl-3 pr-1">
                     {activeCourse && (
                       <>
-                        <div className="space-y-1" aria-label="Course topics">
-                          <p className="flex items-center gap-2 px-1 py-1 text-xs font-bold capitalize"><Layers className="h-4 w-4 text-primary" />{activeCourse.level} course · Topics</p>
+                        <div className="space-y-1" aria-label="Course modules">
                           {activeCourse.modules?.map((module) => (
                             <details key={module.id} open={module.lessons.some((lesson) => lesson.id === Number(pathname.split("/").pop()))} className="group border-t border-border pt-2">
                               <summary className="flex cursor-pointer list-none items-center gap-2 px-1 py-1 text-xs font-semibold [&::-webkit-details-marker]:hidden"><BookOpen className="h-4 w-4 text-primary" />{module.title}</summary>
